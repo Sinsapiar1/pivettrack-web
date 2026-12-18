@@ -12,4 +12,7 @@ Landing de PivetTrack en https://www.pivettrack.com/ (español) y https://www.pi
 - `assets/site.css` y `assets/site.js` son sólo de esta landing; no hay compilación.
 - Las fuentes se sirven desde `assets/fuentes/` (Big Shoulders Display e IBM Plex Sans, licencia SIL OFL 1.1); no se pide nada a Google Fonts.
 - `img/app/` son capturas reales de la app con datos de ejemplo, en WebP. `m_` es la versión de celular; el número del nombre es el ancho en píxeles.
-- En escritorio el recorrido deja la pantalla quieta y la cambia con cada paso. Sin JavaScript, con movimiento reducido o en el celular, cada paso lleva su pantalla debajo o al lado.
+- `assets/mundo.js` es la bodega en 3D: WebGL2 escrito a mano, sin librerías. Un solo lote de 60 cajas pasa del muelle a cuatro clientes, con las mismas cantidades que la captura del lote GC-26-1014.
+- El 3D se pide después de que la página terminó de cargar. Con movimiento reducido, ahorro de datos o sin WebGL2 no se pide y queda la imagen. Si el equipo no llega a un ritmo fluido, baja la resolución y, si no alcanza, se apaga.
+- `img/mundo/` son imágenes fijas hechas con el mismo motor: la portada (`portada0`, y `portada1` para movimiento reducido), las 120 personas, la bodega en su predio y los camiones. Si cambia la primera escena en `mundo.js`, hay que volver a hacerlas.
+- Presupuesto en el celular: menos de 150 KB al cargar, comprimido y sin contar la medición de visitas.
