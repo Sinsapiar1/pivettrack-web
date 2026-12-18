@@ -95,9 +95,9 @@
   </script>
   <link rel="preload" href="/assets/fuentes/big-shoulders-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fuentes/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261218">
+  <link rel="stylesheet" href="/assets/site.css?v=20261219">
   <script>try{if(localStorage.getItem('homeLang')==='en')location.replace('/en/'+location.search+location.hash)}catch(e){}</script>
-  <script src="/assets/site.js?v=20261218" defer></script>
+  <script src="/assets/site.js?v=20261219" data-mundo-js="/assets/mundo.js?v=20261219" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -120,73 +120,100 @@
 </header>
 
 <main id="contenido">
-<section class="portada">
-  <div class="marco">
-    <div class="portada__fila">
-      <div class="portada__texto">
-        <h1>Sepa en minutos qué cliente recibió cada lote.</h1>
-        <p class="grande">PivetTrack sigue cada caja desde su muelle hasta su cliente.</p>
-        <div class="portada__acciones">
+<div class="mundo" data-mundo>
+  <div class="mundo__cuadro">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 1099px)" srcset="/img/mundo/portada1-m.webp" width="860" height="1711">
+      <source media="(prefers-reduced-motion: reduce)" srcset="/img/mundo/portada1-1440.webp 1440w, /img/mundo/portada1-2160.webp 2160w" sizes="100vw" width="1440" height="832">
+      <source media="(max-width: 1099px)" srcset="/img/mundo/portada0-m.webp" width="860" height="1711">
+      <img src="/img/mundo/portada0-1440.webp" srcset="/img/mundo/portada0-1440.webp 1440w, /img/mundo/portada0-2160.webp 2160w" sizes="100vw" width="1440" height="832" alt="Bodega con su lote de 60 cajas en el estante, calles y cuatro clientes alrededor" fetchpriority="high">
+    </picture>
+    <ul class="rotulos" aria-hidden="true">
+      <li><b>Brickell Bistro</b> 14 cajas</li>
+      <li><b>Coral Gables Catering</b> 12 cajas</li>
+      <li><b>Key Biscayne Hotel</b> 16 cajas</li>
+      <li><b>Little Havana Market</b> 10 cajas</li>
+    </ul>
+  </div>
+  <div class="mundo__paginas">
+  <section class="portada">
+    <div class="marco portada__texto">
+      <h1>Sepa en minutos qué cliente recibió cada lote.</h1>
+      <p class="grande">PivetTrack sigue cada caja desde su muelle hasta su cliente.</p>
+      <div class="portada__acciones">
             <a class="boton" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack">Agendar una sesión de diagnóstico</a>
             <a class="enlace" href="https://www.raulpivet.com/docs/PivetTrack_Folleto_ES.pdf">Descargar el folleto (PDF)</a>
           </div>
-      </div>
-      <figure class="toma toma--portada"><picture><source media="(max-width: 760px)" srcset="/img/app/es_m_traza-780.webp 780w, /img/app/es_m_traza-1170.webp 1170w" sizes="calc(100vw - 40px)" width="1170" height="1104"><img src="/img/app/es_traza-2012.webp" srcset="/img/app/es_traza-1100.webp 1100w, /img/app/es_traza-2012.webp 2012w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 840px" width="2012" height="1764" alt="Trazabilidad del lote GC-26-1014: 60 cajas recibidas, 8 en el almacén y 52 en poder de cuatro clientes, con la lista de cada uno" fetchpriority="high"></picture></figure>
     </div>
+    <p class="marco portada__ejemplo">Ejemplo: lote GC-26-1014. De 60 cajas, 52 están en cuatro clientes y 8 en el almacén.</p>
+  </section>
+  <section class="viaje" id="recorrido">
+    <div class="marco viaje__intro">
+      <h2 class="titulo">El recorrido de un lote</h2>
+      <p class="grande recorrido__intro">Como ejemplo, este es el recorrido de un lote de yogur, con pantallas reales del sistema. Elegimos alimentos porque es de los rubros que más exigen; en ferretería, perfumería o repuestos es el mismo camino.</p>
+    </div>
+    <ol class="recorrido marco">
+    <li class="parada">
+      <div class="parada__hoja">
+        <div class="parada__texto">
+          <h3>Llega al muelle</h3>
+          <p>La oficina carga la factura y el piso declara lotes, vencimientos y cantidades sin ver lo esperado. Si facturaron 120 cajas y se contaron 114, la diferencia la verifica otro administrador y se cierra con nota de crédito, reposición o baja.</p>
+        </div>
+        <a class="pantalla" href="/img/app/es_recepcion-1664.webp" data-w="1664" data-h="1308"><img src="/img/app/es_m_recepcion-780.webp" srcset="/img/app/es_m_recepcion-780.webp 780w, /img/app/es_m_recepcion-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1566" alt="Discrepancia de una recepción: 120 facturadas, 114 declaradas por el piso, faltan 6" loading="lazy"><span class="pantalla__ver">Ver la pantalla completa</span></a>
+      </div>
+    </li>
+    <li class="parada">
+      <div class="parada__hoja">
+        <div class="parada__texto">
+          <h3>Se guarda en su pasillo</h3>
+          <p>Al recibir, cada cosa se guarda en su pasillo. El stock se ve por ubicación, cada reubicación deja su movimiento y cada pasillo se recuenta a ciegas.</p>
+        </div>
+        <a class="pantalla" href="/img/app/es_pasillos-1592.webp" data-w="1592" data-h="1176"><img src="/img/app/es_m_pasillos-780.webp" srcset="/img/app/es_m_pasillos-780.webp 780w, /img/app/es_m_pasillos-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1986" alt="Stock por ubicación: cada pasillo y cámara con sus unidades" loading="lazy"><span class="pantalla__ver">Ver la pantalla completa</span></a>
+      </div>
+    </li>
+    <li class="parada">
+      <div class="parada__hoja">
+        <div class="parada__texto">
+          <h3>Sale primero lo que vence primero</h3>
+          <p>El operario escanea el producto o su caja (EAN, UPC o ITF) con el celular o una pistola. Un despacho a cliente nunca toma un lote vencido, y saltear el escaneo exige la co-firma de un administrador.</p>
+        </div>
+        <a class="pantalla" href="/img/app/es_m_picking-1170.webp" data-w="1170" data-h="2226"><img src="/img/app/es_m_picking-780.webp" srcset="/img/app/es_m_picking-780.webp 780w, /img/app/es_m_picking-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="2226" alt="Picking en el celular: el lote sugerido es el GC-26-1014, el que vence primero, y está en el pasillo R-01" loading="lazy"><span class="pantalla__ver">Ver la pantalla completa</span></a>
+      </div>
+    </li>
+    <li class="parada">
+      <div class="parada__hoja">
+        <div class="parada__texto">
+          <h3>Llega solo a su QuickBooks</h3>
+          <p>Cada salida se convierte en Invoice, cada entrada en Bill, cada devolución de cliente en Credit Memo y cada devolución a proveedor en Vendor Credit. La cuenta sigue siendo suya y la administra su contador.</p>
+        </div>
+        <a class="pantalla" href="/img/app/es_quickbooks-1664.webp" data-w="1664" data-h="1348"><img src="/img/app/es_m_quickbooks-780.webp" srcset="/img/app/es_m_quickbooks-780.webp 780w, /img/app/es_m_quickbooks-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1434" alt="Envíos a QuickBooks con cada documento y su número" loading="lazy"><span class="pantalla__ver">Ver la pantalla completa</span></a>
+      </div>
+    </li>
+    <li class="parada">
+      <div class="parada__hoja">
+        <div class="parada__texto">
+          <h3>Si vuelve, vuelve a su costo</h3>
+          <p>Tiene 200 unidades a un costo promedio de $12.00 y un cliente devuelve 100 que salieron a $10.00. Reingresar al costo del día le dejaría $200 de inventario fantasma. PivetTrack reingresa a $10.00: 300 unidades, $3,400, costo promedio de $11.33.</p>
+        </div>
+        <a class="pantalla" href="/img/app/es_kardex-1664.webp" data-w="1664" data-h="1176"><img src="/img/app/es_m_kardex-780.webp" srcset="/img/app/es_m_kardex-780.webp 780w, /img/app/es_m_kardex-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1362" alt="Kardex con la devolución DEV-00001 reingresada a su costo" loading="lazy"><span class="pantalla__ver">Ver la pantalla completa</span></a>
+      </div>
+    </li>
+    <li class="parada">
+      <div class="parada__hoja">
+        <div class="parada__texto">
+          <h3>Y si hay un retiro, ya sabe a quién llamar</h3>
+          <p>Un clic y tiene la lista de clientes que recibieron el lote, salida por salida y neta de devoluciones, lista para Excel.</p>
+          <p class="nota">PivetTrack registra la trazabilidad con los datos que carga su equipo y apoya sus procesos de retiro. No sustituye sus obligaciones ante la FDA ni otras normas sanitarias.</p>
+        </div>
+        <a class="pantalla" href="/img/app/es_lista-2012.webp" data-w="2012" data-h="1220"><img src="/img/app/es_m_lista-780.webp" srcset="/img/app/es_m_lista-780.webp 780w, /img/app/es_m_lista-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1452" alt="Trazabilidad del lote GC-26-1014 con los clientes que lo recibieron" loading="lazy"><span class="pantalla__ver">Ver la pantalla completa</span></a>
+      </div>
+    </li>
+    </ol>
+  </section>
   </div>
-</section>
+</div>
 
-<section class="tramo marco" id="recorrido">
-  <h2 class="titulo">El recorrido de un lote</h2>
-  <p class="grande recorrido__intro">Como ejemplo, este es el recorrido de un lote de yogur, con pantallas reales del sistema. Elegimos alimentos porque es de los rubros que más exigen; en ferretería, perfumería o repuestos es el mismo camino.</p>
-  <ol class="recorrido">
-    <li class="parada">
-      <div class="parada__texto">
-        <h3>Llega al muelle</h3>
-        <p>La oficina carga la factura y el piso declara lotes, vencimientos y cantidades sin ver lo esperado. Si facturaron 120 cajas y se contaron 114, la diferencia la verifica otro administrador y se cierra con nota de crédito, reposición o baja.</p>
-      </div>
-      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/es_m_recepcion-780.webp 780w, /img/app/es_m_recepcion-1170.webp 1170w" sizes="calc(100vw - 40px)" width="1170" height="1566"><img src="/img/app/es_recepcion-1664.webp" srcset="/img/app/es_recepcion-900.webp 900w, /img/app/es_recepcion-1664.webp 1664w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 820px" width="1664" height="1308" alt="Discrepancia de una recepción: 120 facturadas, 114 declaradas por el piso, faltan 6" loading="lazy"></picture></figure>
-    </li>
-    <li class="parada">
-      <div class="parada__texto">
-        <h3>Se guarda en su pasillo</h3>
-        <p>Al recibir, cada cosa se guarda en su pasillo. El stock se ve por ubicación, cada reubicación deja su movimiento y cada pasillo se recuenta a ciegas.</p>
-      </div>
-      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/es_m_pasillos-780.webp 780w, /img/app/es_m_pasillos-1170.webp 1170w" sizes="calc(100vw - 40px)" width="1170" height="1986"><img src="/img/app/es_pasillos-1592.webp" srcset="/img/app/es_pasillos-900.webp 900w, /img/app/es_pasillos-1592.webp 1592w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 820px" width="1592" height="1176" alt="Stock por ubicación: cada pasillo y cámara con sus unidades" loading="lazy"></picture></figure>
-    </li>
-    <li class="parada">
-      <div class="parada__texto">
-        <h3>Sale primero lo que vence primero</h3>
-        <p>El operario escanea el producto o su caja (EAN, UPC o ITF) con el celular o una pistola. Un despacho a cliente nunca toma un lote vencido, y saltear el escaneo exige la co-firma de un administrador.</p>
-      </div>
-      <figure class="toma toma--celular"><picture><img src="/img/app/es_m_picking-1170.webp" srcset="/img/app/es_m_picking-780.webp 780w, /img/app/es_m_picking-1170.webp 1170w" sizes="300px" width="1170" height="2226" alt="Picking en el celular: el lote sugerido es el GC-26-1014, el que vence primero, y está en el pasillo R-01" loading="lazy"></picture></figure>
-    </li>
-    <li class="parada">
-      <div class="parada__texto">
-        <h3>Llega solo a su QuickBooks</h3>
-        <p>Cada salida se convierte en Invoice, cada entrada en Bill, cada devolución de cliente en Credit Memo y cada devolución a proveedor en Vendor Credit. La cuenta sigue siendo suya y la administra su contador.</p>
-      </div>
-      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/es_m_quickbooks-780.webp 780w, /img/app/es_m_quickbooks-1170.webp 1170w" sizes="calc(100vw - 40px)" width="1170" height="1434"><img src="/img/app/es_quickbooks-1664.webp" srcset="/img/app/es_quickbooks-900.webp 900w, /img/app/es_quickbooks-1664.webp 1664w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 820px" width="1664" height="1348" alt="Envíos a QuickBooks con cada documento y su número" loading="lazy"></picture></figure>
-    </li>
-    <li class="parada">
-      <div class="parada__texto">
-        <h3>Si vuelve, vuelve a su costo</h3>
-        <p>Tiene 200 unidades a un costo promedio de $12.00 y un cliente devuelve 100 que salieron a $10.00. Reingresar al costo del día le dejaría $200 de inventario fantasma. PivetTrack reingresa a $10.00: 300 unidades, $3,400, costo promedio de $11.33.</p>
-      </div>
-      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/es_m_kardex-780.webp 780w, /img/app/es_m_kardex-1170.webp 1170w" sizes="calc(100vw - 40px)" width="1170" height="1362"><img src="/img/app/es_kardex-1664.webp" srcset="/img/app/es_kardex-900.webp 900w, /img/app/es_kardex-1664.webp 1664w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 820px" width="1664" height="1176" alt="Kardex con la devolución DEV-00001 reingresada a su costo" loading="lazy"></picture></figure>
-    </li>
-    <li class="parada">
-      <div class="parada__texto">
-        <h3>Y si hay un retiro, ya sabe a quién llamar</h3>
-        <p>Un clic y tiene la lista de clientes que recibieron el lote, salida por salida y neta de devoluciones, lista para Excel.</p>
-        <p class="nota">PivetTrack registra la trazabilidad con los datos que carga su equipo y apoya sus procesos de retiro. No sustituye sus obligaciones ante la FDA ni otras normas sanitarias.</p>
-      </div>
-      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/es_m_lista-780.webp 780w, /img/app/es_m_lista-1170.webp 1170w" sizes="calc(100vw - 40px)" width="1170" height="1452"><img src="/img/app/es_lista-2012.webp" srcset="/img/app/es_lista-1100.webp 1100w, /img/app/es_lista-2012.webp 2012w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 820px" width="2012" height="1220" alt="Trazabilidad del lote GC-26-1014 con los clientes que lo recibieron" loading="lazy"></picture></figure>
-    </li>
-  </ol>
-</section>
-
-<section class="tramo fondo-hormigon" id="gerencia">
+<section class="tramo gerencia" id="gerencia">
   <div class="marco dos pt-gerencia">
     <div>
       <h2>Decida con los números de hoy.</h2>
@@ -207,28 +234,20 @@
   </div>
 </section>
 
-<section class="tramo medido" id="medido">
+<section class="medido" id="medido">
+  <img class="medido__gente" src="/img/mundo/gente-2400.webp" srcset="/img/mundo/gente-1200.webp 1200w, /img/mundo/gente-2400.webp 2400w" sizes="(max-width: 760px) 190vw, 100vw" width="2400" height="750" alt="" loading="lazy">
   <div class="marco">
     <h2>Cualquier proveedor dice que su sistema es rápido. Aquí está la medición.</h2>
-    <table class="medicion">
-      <thead><tr>
-        <th scope="col">Prueba</th>
-        <th scope="col">Resultado</th>
-        <th scope="col">Fecha</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td>120 operarios haciendo picking a la vez durante 15 minutos, con más de 300,000 salidas en el historial. Todas las salidas confirmadas y ningún error de servidor.</td>
-          <td><div class="medicion__valor">293 ms</div>p95: 95 de cada 100 respuestas, o menos<div class="medidor" aria-hidden="true"><span></span></div><div class="medidor__pie">De un máximo de 0.5 s por contrato, con condiciones</div></td>
-          <td class="medicion__fecha">3 nov 2026</td>
-        </tr>
-        <tr>
-          <td>Cierre de una toma general de 167,382 líneas mientras 20 operarios seguían despachando. Ni un pedido falló de 6,176.</td>
-          <td><div class="medicion__valor">229 s</div>En un solo intento</td>
-          <td class="medicion__fecha">29 oct 2026</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="medidas">
+      <div class="marca-medida">
+        <p class="marca-medida__valor">293 ms</p>
+        <div><p class="marca-medida__que">p95: 95 de cada 100 respuestas, o menos</p><div class="medidor" aria-hidden="true"><span></span></div><div class="medidor__pie">De un máximo de 0.5 s por contrato, con condiciones</div><p>120 operarios haciendo picking a la vez durante 15 minutos, con más de 300,000 salidas en el historial. Todas las salidas confirmadas y ningún error de servidor.</p><p class="marca-medida__fecha">3 nov 2026</p></div>
+      </div>
+      <div class="marca-medida">
+        <p class="marca-medida__valor">229 s</p>
+        <div><p class="marca-medida__que">En un solo intento</p><p>Cierre de una toma general de 167,382 líneas mientras 20 operarios seguían despachando. Ni un pedido falló de 6,176.</p><p class="marca-medida__fecha">29 oct 2026</p></div>
+      </div>
+    </div>
     <p class="nota">Corridas únicas en un entorno de pruebas clonado de producción, sin usuarios reales; los tiempos varían de una corrida a otra. Por contrato: hasta 120 usuarios simultáneos y p95 de hasta 0.5 s en picking, con condiciones.</p>
   </div>
 </section>
@@ -253,12 +272,15 @@
   <p class="videos__canal"><a class="enlace" href="https://www.youtube.com/@raulpivet4462/videos" rel="noopener noreferrer">Ver todos los videos en YouTube</a></p>
 </section>
 
-<section class="tramo fondo-hormigon" id="seguridad">
-  <div class="marco dos">
+<section class="tramo seguridad" id="seguridad">
+  <div class="marco">
+    <div class="seguridad__alto">
+    <img class="seguridad__isla" src="/img/mundo/isla-900.webp" srcset="/img/mundo/isla-900.webp 900w, /img/mundo/isla-1500.webp 1500w" sizes="(max-width: 1099px) 100vw, 58vw" width="1500" height="1050" alt="" loading="lazy">
     <div class="fijo">
       <h2>Una instancia exclusiva para su empresa.</h2>
       <p class="parrafo pt-mt">PivetTrack es single-tenant: una aplicación y una base de datos solo para usted. Sus datos no conviven con los de nadie y su rendimiento no depende del vecino.</p>
       <p class="nota pt-mt">El código pasa por revisiones de seguridad propias según la guía de OWASP; la última, en noviembre de 2026. Para su área de sistemas, la arquitectura de seguridad está descrita en un documento técnico que le enviamos con el acuerdo de confidencialidad firmado.</p>
+    </div>
     </div>
     <ul class="oficios">
       <li><h3>Registros que no se reescriben</h3><p>Nadie, en ningún rol, puede editar o borrar un movimiento del Kardex.</p></li>
@@ -342,8 +364,10 @@
       <a href="tel:+13055406846">+1 (305) 540 6846</a>
     </div>
   </div>
+  <img class="cierre__camiones" src="/img/mundo/cierre-2200.webp" srcset="/img/mundo/cierre-1200.webp 1200w, /img/mundo/cierre-2200.webp 2200w" sizes="(max-width: 760px) 170vw, 100vw" width="2200" height="788" alt="" loading="lazy">
 </section>
 </main>
+<dialog class="lupa" aria-label="Ver la pantalla completa"><button type="button">Cerrar</button><img alt=""></dialog>
 <footer class="pie">
   <div class="marco pie__fila">
     <div>PIVET DIGITAL AUTOMATIONS LLC<br>Registrada en Florida. Miami, FL.</div>

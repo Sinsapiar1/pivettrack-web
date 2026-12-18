@@ -95,9 +95,9 @@
   </script>
   <link rel="preload" href="/assets/fuentes/big-shoulders-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fuentes/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261218">
+  <link rel="stylesheet" href="/assets/site.css?v=20261219">
   <script>try{localStorage.setItem('homeLang','en')}catch(e){}</script>
-  <script src="/assets/site.js?v=20261218" defer></script>
+  <script src="/assets/site.js?v=20261219" data-mundo-js="/assets/mundo.js?v=20261219" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Skip to content</a>
@@ -120,73 +120,100 @@
 </header>
 
 <main id="contenido">
-<section class="portada">
-  <div class="marco">
-    <div class="portada__fila">
-      <div class="portada__texto">
-        <h1>Know in minutes which customer got every lot.</h1>
-        <p class="grande">PivetTrack follows every case from your dock to your customer.</p>
-        <div class="portada__acciones">
+<div class="mundo" data-mundo>
+  <div class="mundo__cuadro">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 1099px)" srcset="/img/mundo/portada1-m.webp" width="860" height="1711">
+      <source media="(prefers-reduced-motion: reduce)" srcset="/img/mundo/portada1-1440.webp 1440w, /img/mundo/portada1-2160.webp 2160w" sizes="100vw" width="1440" height="832">
+      <source media="(max-width: 1099px)" srcset="/img/mundo/portada0-m.webp" width="860" height="1711">
+      <img src="/img/mundo/portada0-1440.webp" srcset="/img/mundo/portada0-1440.webp 1440w, /img/mundo/portada0-2160.webp 2160w" sizes="100vw" width="1440" height="832" alt="Warehouse with a lot of 60 cases on its rack, roads and four customers around it" fetchpriority="high">
+    </picture>
+    <ul class="rotulos" aria-hidden="true">
+      <li><b>Brickell Bistro</b> 14 cases</li>
+      <li><b>Coral Gables Catering</b> 12 cases</li>
+      <li><b>Key Biscayne Hotel</b> 16 cases</li>
+      <li><b>Little Havana Market</b> 10 cases</li>
+    </ul>
+  </div>
+  <div class="mundo__paginas">
+  <section class="portada">
+    <div class="marco portada__texto">
+      <h1>Know in minutes which customer got every lot.</h1>
+      <p class="grande">PivetTrack follows every case from your dock to your customer.</p>
+      <div class="portada__acciones">
             <a class="boton" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack">Book a diagnostic session</a>
             <a class="enlace" href="https://www.raulpivet.com/docs/PivetTrack_Brochure_EN.pdf">Download the brochure (PDF)</a>
           </div>
-      </div>
-      <figure class="toma toma--portada"><picture><source media="(max-width: 760px)" srcset="/img/app/en_m_traza-780.webp 780w, /img/app/en_m_traza-1170.webp 1170w" sizes="calc(100vw - 40px)" width="1170" height="1104"><img src="/img/app/en_traza-2012.webp" srcset="/img/app/en_traza-1100.webp 1100w, /img/app/en_traza-2012.webp 2012w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 840px" width="2012" height="1764" alt="Traceability of lot GC-26-1014: 60 cases received, 8 in the warehouse and 52 held by four customers, each one listed" fetchpriority="high"></picture></figure>
     </div>
+    <p class="marco portada__ejemplo">Example: lot GC-26-1014. Of 60 cases, 52 are with four customers and 8 in the warehouse.</p>
+  </section>
+  <section class="viaje" id="recorrido">
+    <div class="marco viaje__intro">
+      <h2 class="titulo">The journey of a lot</h2>
+      <p class="grande recorrido__intro">As an example, this is the journey of one lot of yogurt, with real screens from the system. We chose food because it’s one of the most demanding industries; in hardware, fragrance or auto parts it follows the same path.</p>
+    </div>
+    <ol class="recorrido marco">
+    <li class="parada">
+      <div class="parada__hoja">
+        <div class="parada__texto">
+          <h3>It reaches the dock</h3>
+          <p>The office enters the invoice and the floor declares lots, expirations and quantities without seeing what was expected. If 120 cases were invoiced and 114 counted, another administrator verifies the difference and closes it with a credit, a replacement or a write-off.</p>
+        </div>
+        <a class="pantalla" href="/img/app/en_recepcion-1664.webp" data-w="1664" data-h="1308"><img src="/img/app/en_m_recepcion-780.webp" srcset="/img/app/en_m_recepcion-780.webp 780w, /img/app/en_m_recepcion-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1566" alt="Receiving discrepancy: 120 invoiced, 114 declared by the floor, 6 short" loading="lazy"><span class="pantalla__ver">View the full screen</span></a>
+      </div>
+    </li>
+    <li class="parada">
+      <div class="parada__hoja">
+        <div class="parada__texto">
+          <h3>It goes to its aisle</h3>
+          <p>On receiving, everything is put away to its aisle. Stock is tracked by location, every move leaves a record and each aisle can be blind-recounted.</p>
+        </div>
+        <a class="pantalla" href="/img/app/en_pasillos-1592.webp" data-w="1592" data-h="1176"><img src="/img/app/en_m_pasillos-780.webp" srcset="/img/app/en_m_pasillos-780.webp 780w, /img/app/en_m_pasillos-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1986" alt="Stock by location: each aisle and cold room with its units" loading="lazy"><span class="pantalla__ver">View the full screen</span></a>
+      </div>
+    </li>
+    <li class="parada">
+      <div class="parada__hoja">
+        <div class="parada__texto">
+          <h3>The earliest-expiring lot ships first</h3>
+          <p>The picker scans the item or its case (EAN, UPC or ITF) with a phone or a handheld scanner. A customer shipment never takes an expired lot, and skipping the scan requires an administrator’s co-signature.</p>
+        </div>
+        <a class="pantalla" href="/img/app/en_m_picking-1170.webp" data-w="1170" data-h="2226"><img src="/img/app/en_m_picking-780.webp" srcset="/img/app/en_m_picking-780.webp 780w, /img/app/en_m_picking-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="2226" alt="Picking on the phone: the suggested lot is GC-26-1014, the earliest to expire, in aisle R-01" loading="lazy"><span class="pantalla__ver">View the full screen</span></a>
+      </div>
+    </li>
+    <li class="parada">
+      <div class="parada__hoja">
+        <div class="parada__texto">
+          <h3>It lands in your QuickBooks on its own</h3>
+          <p>Every shipment becomes an Invoice, every receipt a Bill, every customer return a Credit Memo and every supplier return a Vendor Credit. The account stays yours, managed by your accountant.</p>
+        </div>
+        <a class="pantalla" href="/img/app/en_quickbooks-1664.webp" data-w="1664" data-h="1348"><img src="/img/app/en_m_quickbooks-780.webp" srcset="/img/app/en_m_quickbooks-780.webp 780w, /img/app/en_m_quickbooks-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1434" alt="QuickBooks sends with each document and its number" loading="lazy"><span class="pantalla__ver">View the full screen</span></a>
+      </div>
+    </li>
+    <li class="parada">
+      <div class="parada__hoja">
+        <div class="parada__texto">
+          <h3>If it comes back, it comes back at its cost</h3>
+          <p>You hold 200 units at an average cost of $12.00 and a customer returns 100 that shipped at $10.00. Restocking at today’s cost would leave $200 of phantom inventory. PivetTrack restocks at $10.00: 300 units, $3,400, average cost of $11.33.</p>
+        </div>
+        <a class="pantalla" href="/img/app/en_kardex-1664.webp" data-w="1664" data-h="1176"><img src="/img/app/en_m_kardex-780.webp" srcset="/img/app/en_m_kardex-780.webp 780w, /img/app/en_m_kardex-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1362" alt="Stock ledger with return DEV-00001 restocked at its cost" loading="lazy"><span class="pantalla__ver">View the full screen</span></a>
+      </div>
+    </li>
+    <li class="parada">
+      <div class="parada__hoja">
+        <div class="parada__texto">
+          <h3>And if there’s a recall, you know who to call</h3>
+          <p>One click and you have the list of customers who received the lot, shipment by shipment and net of returns, ready for Excel.</p>
+          <p class="nota">PivetTrack records traceability from the data your team enters and supports your recall processes. It does not replace your obligations to the FDA or under other health regulations.</p>
+        </div>
+        <a class="pantalla" href="/img/app/en_lista-2012.webp" data-w="2012" data-h="1220"><img src="/img/app/en_m_lista-780.webp" srcset="/img/app/en_m_lista-780.webp 780w, /img/app/en_m_lista-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1452" alt="Traceability of lot GC-26-1014 with the customers who received it" loading="lazy"><span class="pantalla__ver">View the full screen</span></a>
+      </div>
+    </li>
+    </ol>
+  </section>
   </div>
-</section>
+</div>
 
-<section class="tramo marco" id="recorrido">
-  <h2 class="titulo">The journey of a lot</h2>
-  <p class="grande recorrido__intro">As an example, this is the journey of one lot of yogurt, with real screens from the system. We chose food because it’s one of the most demanding industries; in hardware, fragrance or auto parts it follows the same path.</p>
-  <ol class="recorrido">
-    <li class="parada">
-      <div class="parada__texto">
-        <h3>It reaches the dock</h3>
-        <p>The office enters the invoice and the floor declares lots, expirations and quantities without seeing what was expected. If 120 cases were invoiced and 114 counted, another administrator verifies the difference and closes it with a credit, a replacement or a write-off.</p>
-      </div>
-      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/en_m_recepcion-780.webp 780w, /img/app/en_m_recepcion-1170.webp 1170w" sizes="calc(100vw - 40px)" width="1170" height="1566"><img src="/img/app/en_recepcion-1664.webp" srcset="/img/app/en_recepcion-900.webp 900w, /img/app/en_recepcion-1664.webp 1664w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 820px" width="1664" height="1308" alt="Receiving discrepancy: 120 invoiced, 114 declared by the floor, 6 short" loading="lazy"></picture></figure>
-    </li>
-    <li class="parada">
-      <div class="parada__texto">
-        <h3>It goes to its aisle</h3>
-        <p>On receiving, everything is put away to its aisle. Stock is tracked by location, every move leaves a record and each aisle can be blind-recounted.</p>
-      </div>
-      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/en_m_pasillos-780.webp 780w, /img/app/en_m_pasillos-1170.webp 1170w" sizes="calc(100vw - 40px)" width="1170" height="1986"><img src="/img/app/en_pasillos-1592.webp" srcset="/img/app/en_pasillos-900.webp 900w, /img/app/en_pasillos-1592.webp 1592w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 820px" width="1592" height="1176" alt="Stock by location: each aisle and cold room with its units" loading="lazy"></picture></figure>
-    </li>
-    <li class="parada">
-      <div class="parada__texto">
-        <h3>The earliest-expiring lot ships first</h3>
-        <p>The picker scans the item or its case (EAN, UPC or ITF) with a phone or a handheld scanner. A customer shipment never takes an expired lot, and skipping the scan requires an administrator’s co-signature.</p>
-      </div>
-      <figure class="toma toma--celular"><picture><img src="/img/app/en_m_picking-1170.webp" srcset="/img/app/en_m_picking-780.webp 780w, /img/app/en_m_picking-1170.webp 1170w" sizes="300px" width="1170" height="2226" alt="Picking on the phone: the suggested lot is GC-26-1014, the earliest to expire, in aisle R-01" loading="lazy"></picture></figure>
-    </li>
-    <li class="parada">
-      <div class="parada__texto">
-        <h3>It lands in your QuickBooks on its own</h3>
-        <p>Every shipment becomes an Invoice, every receipt a Bill, every customer return a Credit Memo and every supplier return a Vendor Credit. The account stays yours, managed by your accountant.</p>
-      </div>
-      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/en_m_quickbooks-780.webp 780w, /img/app/en_m_quickbooks-1170.webp 1170w" sizes="calc(100vw - 40px)" width="1170" height="1434"><img src="/img/app/en_quickbooks-1664.webp" srcset="/img/app/en_quickbooks-900.webp 900w, /img/app/en_quickbooks-1664.webp 1664w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 820px" width="1664" height="1348" alt="QuickBooks sends with each document and its number" loading="lazy"></picture></figure>
-    </li>
-    <li class="parada">
-      <div class="parada__texto">
-        <h3>If it comes back, it comes back at its cost</h3>
-        <p>You hold 200 units at an average cost of $12.00 and a customer returns 100 that shipped at $10.00. Restocking at today’s cost would leave $200 of phantom inventory. PivetTrack restocks at $10.00: 300 units, $3,400, average cost of $11.33.</p>
-      </div>
-      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/en_m_kardex-780.webp 780w, /img/app/en_m_kardex-1170.webp 1170w" sizes="calc(100vw - 40px)" width="1170" height="1362"><img src="/img/app/en_kardex-1664.webp" srcset="/img/app/en_kardex-900.webp 900w, /img/app/en_kardex-1664.webp 1664w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 820px" width="1664" height="1176" alt="Stock ledger with return DEV-00001 restocked at its cost" loading="lazy"></picture></figure>
-    </li>
-    <li class="parada">
-      <div class="parada__texto">
-        <h3>And if there’s a recall, you know who to call</h3>
-        <p>One click and you have the list of customers who received the lot, shipment by shipment and net of returns, ready for Excel.</p>
-        <p class="nota">PivetTrack records traceability from the data your team enters and supports your recall processes. It does not replace your obligations to the FDA or under other health regulations.</p>
-      </div>
-      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/en_m_lista-780.webp 780w, /img/app/en_m_lista-1170.webp 1170w" sizes="calc(100vw - 40px)" width="1170" height="1452"><img src="/img/app/en_lista-2012.webp" srcset="/img/app/en_lista-1100.webp 1100w, /img/app/en_lista-2012.webp 2012w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 820px" width="2012" height="1220" alt="Traceability of lot GC-26-1014 with the customers who received it" loading="lazy"></picture></figure>
-    </li>
-  </ol>
-</section>
-
-<section class="tramo fondo-hormigon" id="gerencia">
+<section class="tramo gerencia" id="gerencia">
   <div class="marco dos pt-gerencia">
     <div>
       <h2>Decide with today’s numbers.</h2>
@@ -207,28 +234,20 @@
   </div>
 </section>
 
-<section class="tramo medido" id="medido">
+<section class="medido" id="medido">
+  <img class="medido__gente" src="/img/mundo/gente-2400.webp" srcset="/img/mundo/gente-1200.webp 1200w, /img/mundo/gente-2400.webp 2400w" sizes="(max-width: 760px) 190vw, 100vw" width="2400" height="750" alt="" loading="lazy">
   <div class="marco">
     <h2>Every vendor says their system is fast. Here’s the measurement.</h2>
-    <table class="medicion">
-      <thead><tr>
-        <th scope="col">Test</th>
-        <th scope="col">Result</th>
-        <th scope="col">Date</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td>120 operators picking at once for 15 minutes, with more than 300,000 shipments in the history. Every shipment confirmed and zero server errors.</td>
-          <td><div class="medicion__valor">293 ms</div>p95: 95 of every 100 responses, or faster<div class="medidor" aria-hidden="true"><span></span></div><div class="medidor__pie">Out of a contractual maximum of 0.5 s, with conditions</div></td>
-          <td class="medicion__fecha">Nov 3, 2026</td>
-        </tr>
-        <tr>
-          <td>Closing a 167,382-line full count while 20 operators kept shipping. Not one of 6,176 requests failed.</td>
-          <td><div class="medicion__valor">229 s</div>In a single attempt</td>
-          <td class="medicion__fecha">Oct 29, 2026</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="medidas">
+      <div class="marca-medida">
+        <p class="marca-medida__valor">293 ms</p>
+        <div><p class="marca-medida__que">p95: 95 of every 100 responses, or faster</p><div class="medidor" aria-hidden="true"><span></span></div><div class="medidor__pie">Out of a contractual maximum of 0.5 s, with conditions</div><p>120 operators picking at once for 15 minutes, with more than 300,000 shipments in the history. Every shipment confirmed and zero server errors.</p><p class="marca-medida__fecha">Nov 3, 2026</p></div>
+      </div>
+      <div class="marca-medida">
+        <p class="marca-medida__valor">229 s</p>
+        <div><p class="marca-medida__que">In a single attempt</p><p>Closing a 167,382-line full count while 20 operators kept shipping. Not one of 6,176 requests failed.</p><p class="marca-medida__fecha">Oct 29, 2026</p></div>
+      </div>
+    </div>
     <p class="nota">Single runs in a production-identical staging environment, with no real users; times vary from run to run. By contract: up to 120 simultaneous users and a p95 of up to 0.5 s in picking, with conditions.</p>
   </div>
 </section>
@@ -253,12 +272,15 @@
   <p class="videos__canal"><a class="enlace" href="https://www.youtube.com/@raulpivet4462/videos" rel="noopener noreferrer">See all videos on YouTube</a></p>
 </section>
 
-<section class="tramo fondo-hormigon" id="seguridad">
-  <div class="marco dos">
+<section class="tramo seguridad" id="seguridad">
+  <div class="marco">
+    <div class="seguridad__alto">
+    <img class="seguridad__isla" src="/img/mundo/isla-900.webp" srcset="/img/mundo/isla-900.webp 900w, /img/mundo/isla-1500.webp 1500w" sizes="(max-width: 1099px) 100vw, 58vw" width="1500" height="1050" alt="" loading="lazy">
     <div class="fijo">
       <h2>A dedicated instance for your company.</h2>
       <p class="parrafo pt-mt">PivetTrack is single-tenant: an application and a database just for you. Your data is never stored alongside anyone else’s and your performance never depends on a neighbor.</p>
       <p class="nota pt-mt">The code goes through our own security reviews following OWASP guidance; the latest was in November 2026. For your IT team, the security architecture is described in a technical document we send once the NDA is signed.</p>
+    </div>
     </div>
     <ul class="oficios">
       <li><h3>Records that can’t be rewritten</h3><p>No one, in any role, can edit or delete a stock ledger entry.</p></li>
@@ -341,8 +363,10 @@
       <a href="tel:+13055406846">+1 (305) 540 6846</a>
     </div>
   </div>
+  <img class="cierre__camiones" src="/img/mundo/cierre-2200.webp" srcset="/img/mundo/cierre-1200.webp 1200w, /img/mundo/cierre-2200.webp 2200w" sizes="(max-width: 760px) 170vw, 100vw" width="2200" height="788" alt="" loading="lazy">
 </section>
 </main>
+<dialog class="lupa" aria-label="View the full screen"><button type="button">Close</button><img alt=""></dialog>
 <footer class="pie">
   <div class="marco pie__fila">
     <div>PIVET DIGITAL AUTOMATIONS LLC<br>Registered in Florida. Miami, FL.</div>
