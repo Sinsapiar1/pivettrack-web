@@ -158,7 +158,21 @@
   }
   cartel.addEventListener('click', function () {
     var marco = document.createElement('iframe');
-    marco.src = 'https://www.youtube-nocookie.com/embed/' + idVideo() + '?rel=0&autoplay=1&cc_load_policy=1&cc_lang_pref=' + raiz.lang + '&hl=' + raiz.lang;
+    var youtube = 'https://www.youtube-nocookie.com';
+    marco.src = youtube + '/embed/' + idVideo() + '?rel=0&autoplay=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + '&hl=' + raiz.lang;
+    // YouTube enciende solo los subtítulos, y el video ya lleva ese texto dibujado: se apagan una vez, y quedan en el botón CC.
+    var decir = function (orden) { marco.contentWindow.postMessage(JSON.stringify(orden), youtube); };
+    marco.addEventListener('load', function () { decir({ event: 'listening', id: 1, channel: 'widget' }); });
+    window.addEventListener('message', function oir(aviso) {
+      if (!marco.isConnected) { window.removeEventListener('message', oir); return; }
+      if (aviso.source !== marco.contentWindow || typeof aviso.data !== 'string') return;
+      var dato;
+      try { dato = JSON.parse(aviso.data); } catch (e) { return; }
+      if (dato.event === 'infoDelivery' && dato.info && dato.info.playerState === 1) {
+        decir({ event: 'command', func: 'unloadModule', args: ['captions'] });
+        window.removeEventListener('message', oir);
+      }
+    });
     marco.title = 'PivetTrack';
     marco.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     cartel.style.display = 'none';
