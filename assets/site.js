@@ -36,6 +36,16 @@
     });
   });
 
+  /* Al cambiar de idioma se vuelve a la misma parte: los dos idiomas usan los mismos id. */
+  var partes = lista('main [id]');
+  lista('a.idioma').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var aqui = '';
+      partes.forEach(function (el) { var c = el.getBoundingClientRect(); if (c.top < window.innerHeight * .5 && c.bottom > 0) { aqui = el.id; } });
+      a.hash = aqui;
+    });
+  });
+
   /* Pantalla completa: el enlace abre la imagen; con JavaScript, en una ventana. */
   var lupa = document.querySelector('.lupa');
   if (lupa.showModal) {
@@ -63,23 +73,24 @@
     cuadro.insertBefore(lienzo, cuadro.querySelector('.rotulos'));
     var rotulos = lista('.rotulos li', cuadro), hojas = lista('.parada__hoja', zona);
     var W, H, ancho, marcas, razon = Math.min(window.devicePixelRatio || 1, fino ? 1.75 : 1.5), lentos = 0;
-    var p = 0, meta = 0, ap = 0, t0 = 0, antes = 0, raton = [0, 0], puntero = [0, 0], rueda = 0, visible = true, apagado = false;
+    var PASO = 1500, paso = 1, p = 0, meta = 0, ap = 0, t0 = 0, antes = 0, raton = [0, 0], puntero = [0, 0], rueda = 0, visible = true, apagado = false;
 
     function medir() {
       W = cuadro.clientWidth; H = cuadro.clientHeight; ancho = window.innerWidth > 1099; m.op.ancho = ancho;
       m.medir(W, H, Math.min(razon, Math.sqrt(2.4e6 / (W * H))));
       var arriba = window.scrollY, alto = window.innerHeight, grande = window.innerWidth > 1099;
-      /* Para cada paso: desde dónde empieza el cambio de escena y dónde queda quieta. */
+      /* Para cada paso, la altura de la página en que empieza su escena. */
       marcas = hojas.map(function (h) {
         var c = h.getBoundingClientRect(), y = c.top + arriba;
-        return grande ? [y + c.height / 2 - alto * 1.3, y + c.height / 2 - alto * .62] : [y - alto * 1.34, y - alto * .62];
+        return grande ? y + c.height / 2 - alto : y - alto * 1.04;
       });
       leer();
     }
     function leer() {
+      /* El desplazamiento elige la escena; el cambio corre con el reloj y siempre termina, aunque la página se detenga. */
       var y = window.scrollY, q = 0;
-      marcas.forEach(function (k) { q += Math.min(1, Math.max(0, (y - k[0]) / (k[1] - k[0]))); });
-      meta = q; pedir();
+      marcas.forEach(function (k) { if (y >= k) { q++; } });
+      if (q !== meta) { meta = q; paso = Math.max(1, Math.abs(q - p)); pedir(); }
     }
     function pedir() { if (!rueda && visible) { rueda = requestAnimationFrame(cuadroA); } }
     function cuadroA(t) {
@@ -89,7 +100,7 @@
       /* Si el equipo no llega, baja la resolución antes que la fluidez. */
       if (antes && t - antes > 26) { if (++lentos > 10) { lentos = 0; if (razon < .6) { apagar(); return; } razon *= .7; medir(); } } else if (lentos) { lentos -= .5; }
       ap = Math.min(1, Math.max(0, (t - t0 - 500) / 3400));
-      p += (meta - p) * (1 - Math.exp(-dt / 130)); if (Math.abs(meta - p) < .0008) { p = meta; }
+      r = meta - p; i = dt / PASO * paso; p = Math.abs(r) <= i ? meta : p + (r < 0 ? -i : i);
       for (i = 0; i < 2; i++) { raton[i] += (puntero[i] - raton[i]) * (1 - Math.exp(-dt / 220)); }
       m.dibujar(p, ap, raton, ancho ? .11 : 0);
       var ver = (p < .25 && ap > .72) || p > 5.75;
@@ -127,18 +138,27 @@
   var filas = lista('.videos__lista button', videos);
   var activa = filas[0];
   function idVideo() { return activa.getAttribute('data-' + raiz.lang); }
+  function portada(f) { return '/img/videos/' + f.getAttribute('data-' + raiz.lang) + '.webp'; }
   function mostrar() {
     var marco = escenario.querySelector('iframe');
     if (marco) { marco.remove(); }
     cartel.style.display = '';
-    cartel.querySelector('img').src = 'https://img.youtube.com/vi/' + idVideo() + '/maxresdefault.jpg';
+    cartel.querySelector('img').src = portada(activa);
     cartel.setAttribute('aria-label', cartel.querySelector('.video__play').textContent + ': ' + activa.querySelector('b').textContent);
     filas.forEach(function (f) { f.setAttribute('aria-current', String(f === activa)); });
   }
   filas.forEach(function (f) { f.addEventListener('click', function () { if (f !== activa) { activa = f; mostrar(); } }); });
+  /* Las demás portadas llegan al acercarse a la sección: al elegir un video, la suya ya está. */
+  if ('IntersectionObserver' in window && !(navigator.connection || {}).saveData) {
+    var cerca = new IntersectionObserver(function (e) {
+      if (!e[e.length - 1].isIntersecting) { return; }
+      cerca.disconnect(); filas.forEach(function (f) { f.portada = new Image(); f.portada.src = portada(f); });
+    }, { rootMargin: '600px 0px' });
+    cerca.observe(videos);
+  }
   cartel.addEventListener('click', function () {
     var marco = document.createElement('iframe');
-    marco.src = 'https://www.youtube-nocookie.com/embed/' + idVideo() + '?rel=0&autoplay=1&hl=' + raiz.lang;
+    marco.src = 'https://www.youtube-nocookie.com/embed/' + idVideo() + '?rel=0&autoplay=1&cc_load_policy=1&cc_lang_pref=' + raiz.lang + '&hl=' + raiz.lang;
     marco.title = 'PivetTrack';
     marco.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     cartel.style.display = 'none';

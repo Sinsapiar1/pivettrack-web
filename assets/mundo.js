@@ -126,12 +126,12 @@
     var a = Math.min(5, t | 0), u = t - a, f, A, B, alto = 0;
     if (t >= 6) { return sitio(i, P_CLIENTE); }
     if (a === 3 || a === 4) { return sitio(i, P_CAMION, suave((t - 3) / 2)); }
-    var orden = i / N, v = suave(u * 1.7 - orden * .7);
+    var orden = i / N, v = suave(u * 4 - orden * 3);
     if (a === 0) { A = sitio(i, P_MUELLE); B = sitio(i, P_ESTANTE); alto = 2.2; }
     if (a === 1) { A = sitio(i, P_ESTANTE); B = sitio(i, P_SALIDA); alto = 1.2; }
     if (a === 2) { A = sitio(i, P_SALIDA); B = sitio(i, P_CAMION, 0); alto = 1.2; }
     if (a === 5) { A = sitio(i, P_CAMION, 1); B = sitio(i, P_CLIENTE); alto = .8; }
-    return cruza(A, B, v, alto);
+    return cruza(A, B, v, alto + (i % 5) * .6);
   }
   function cruza(A, B, v, alto) {
     var d = Math.abs(A[0] - B[0]) + Math.abs(A[2] - B[2]);

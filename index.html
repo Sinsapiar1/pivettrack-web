@@ -19,11 +19,11 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="PivetTrack: inventario por lote y vencimiento para distribuidores y mayoristas. FEFO, retiro de lotes, picking por escaneo y QuickBooks Online incluido. Miami, FL.">
+  <meta name="description" content="PivetTrack: inventario por lote y vencimiento para distribuidores y mayoristas. FEFO, retiro de lotes, picking por escaneo y integración con QuickBooks Online incluida. Miami, FL.">
   <meta name="author" content="Raul Pivet">
   <meta name="theme-color" content="#3c3cae">
   <meta property="og:title" content="WMS para distribuidores y mayoristas: lotes y FEFO | PivetTrack">
-  <meta property="og:description" content="PivetTrack: inventario por lote y vencimiento para distribuidores y mayoristas. FEFO, retiro de lotes, picking por escaneo y QuickBooks Online incluido. Miami, FL.">
+  <meta property="og:description" content="PivetTrack: inventario por lote y vencimiento para distribuidores y mayoristas. FEFO, retiro de lotes, picking por escaneo y integración con QuickBooks Online incluida. Miami, FL.">
   <meta property="og:image" content="https://www.pivettrack.com/img/og_es.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -73,7 +73,7 @@
         "url": "https://www.pivettrack.com/",
         "image": "https://www.raulpivet.com/img/og_es.jpg",
         "inLanguage": ["es", "en"],
-        "description": "PivetTrack: inventario por lote y vencimiento para distribuidores y mayoristas. FEFO, retiro de lotes, picking por escaneo y QuickBooks Online incluido. Miami, FL.",
+        "description": "PivetTrack: inventario por lote y vencimiento para distribuidores y mayoristas. FEFO, retiro de lotes, picking por escaneo y integración con QuickBooks Online incluida. Miami, FL.",
         "publisher": { "@id": "https://www.raulpivet.com/#organization" },
         "offers": {
           "@type": "Offer",
@@ -95,9 +95,9 @@
   </script>
   <link rel="preload" href="/assets/fuentes/big-shoulders-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fuentes/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261219">
+  <link rel="stylesheet" href="/assets/site.css?v=20261220">
   <script>try{if(localStorage.getItem('homeLang')==='en')location.replace('/en/'+location.search+location.hash)}catch(e){}</script>
-  <script src="/assets/site.js?v=20261219" data-mundo-js="/assets/mundo.js?v=20261219" defer></script>
+  <script src="/assets/site.js?v=20261220" data-mundo-js="/assets/mundo.js?v=20261220" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -113,7 +113,7 @@
       <a href="#seguridad">Seguridad</a>
       <a href="#precios">Precios</a>
       <a href="#preguntas">Preguntas</a>
-      <a class="menu__accion" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack">Agendar diagnóstico</a>
+      <a class="menu__accion" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack&amp;lang=es">Agendar diagnóstico</a>
       <a class="idioma" href="/en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('homeLang','en')}catch(e){}">English</a>
     </nav>
   </div>
@@ -141,7 +141,7 @@
       <h1>Sepa en minutos qué cliente recibió cada lote.</h1>
       <p class="grande">PivetTrack sigue cada caja desde su muelle hasta su cliente.</p>
       <div class="portada__acciones">
-            <a class="boton" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack">Agendar una sesión de diagnóstico</a>
+            <a class="boton" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack&amp;lang=es">Agendar una sesión de diagnóstico</a>
             <a class="enlace" href="https://www.raulpivet.com/docs/PivetTrack_Folleto_ES.pdf">Descargar el folleto (PDF)</a>
           </div>
     </div>
@@ -154,16 +154,16 @@
     </div>
     <ol class="recorrido marco">
     <li class="parada">
-      <div class="parada__hoja">
+      <div class="parada__hoja" id="paso-1">
         <div class="parada__texto">
           <h3>Llega al muelle</h3>
           <p>La oficina carga la factura y el piso declara lotes, vencimientos y cantidades sin ver lo esperado. Si facturaron 120 cajas y se contaron 114, la diferencia la verifica otro administrador y se cierra con nota de crédito, reposición o baja.</p>
         </div>
-        <a class="pantalla" href="/img/app/es_recepcion-1664.webp" data-w="1664" data-h="1308"><img src="/img/app/es_m_recepcion-780.webp" srcset="/img/app/es_m_recepcion-780.webp 780w, /img/app/es_m_recepcion-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1566" alt="Discrepancia de una recepción: 120 facturadas, 114 declaradas por el piso, faltan 6" loading="lazy"><span class="pantalla__ver">Ver la pantalla completa</span></a>
+        <a class="pantalla" href="/img/app/es_recepcion-1664.webp" data-w="1664" data-h="1468"><img src="/img/app/es_m_recepcion-780.webp" srcset="/img/app/es_m_recepcion-780.webp 780w, /img/app/es_m_recepcion-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1857" alt="Discrepancia de una recepción: 120 facturadas, 114 declaradas por el piso, faltan 6" loading="lazy"><span class="pantalla__ver">Ver la pantalla completa</span></a>
       </div>
     </li>
     <li class="parada">
-      <div class="parada__hoja">
+      <div class="parada__hoja" id="paso-2">
         <div class="parada__texto">
           <h3>Se guarda en su pasillo</h3>
           <p>Al recibir, cada cosa se guarda en su pasillo. El stock se ve por ubicación, cada reubicación deja su movimiento y cada pasillo se recuenta a ciegas.</p>
@@ -172,7 +172,7 @@
       </div>
     </li>
     <li class="parada">
-      <div class="parada__hoja">
+      <div class="parada__hoja" id="paso-3">
         <div class="parada__texto">
           <h3>Sale primero lo que vence primero</h3>
           <p>El operario escanea el producto o su caja (EAN, UPC o ITF) con el celular o una pistola. Un despacho a cliente nunca toma un lote vencido, y saltear el escaneo exige la co-firma de un administrador.</p>
@@ -181,7 +181,7 @@
       </div>
     </li>
     <li class="parada">
-      <div class="parada__hoja">
+      <div class="parada__hoja" id="paso-4">
         <div class="parada__texto">
           <h3>Llega solo a su QuickBooks</h3>
           <p>Cada salida se convierte en Invoice, cada entrada en Bill, cada devolución de cliente en Credit Memo y cada devolución a proveedor en Vendor Credit. La cuenta sigue siendo suya y la administra su contador.</p>
@@ -190,16 +190,16 @@
       </div>
     </li>
     <li class="parada">
-      <div class="parada__hoja">
+      <div class="parada__hoja" id="paso-5">
         <div class="parada__texto">
           <h3>Si vuelve, vuelve a su costo</h3>
           <p>Tiene 200 unidades a un costo promedio de $12.00 y un cliente devuelve 100 que salieron a $10.00. Reingresar al costo del día le dejaría $200 de inventario fantasma. PivetTrack reingresa a $10.00: 300 unidades, $3,400, costo promedio de $11.33.</p>
         </div>
-        <a class="pantalla" href="/img/app/es_kardex-1664.webp" data-w="1664" data-h="1176"><img src="/img/app/es_m_kardex-780.webp" srcset="/img/app/es_m_kardex-780.webp 780w, /img/app/es_m_kardex-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1362" alt="Kardex con la devolución DEV-00001 reingresada a su costo" loading="lazy"><span class="pantalla__ver">Ver la pantalla completa</span></a>
+        <a class="pantalla" href="/img/app/es_kardex-1664.webp" data-w="1664" data-h="1192"><img src="/img/app/es_m_kardex-780.webp" srcset="/img/app/es_m_kardex-780.webp 780w, /img/app/es_m_kardex-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1362" alt="Kardex con la devolución DEV-00001 reingresada a su costo" loading="lazy"><span class="pantalla__ver">Ver la pantalla completa</span></a>
       </div>
     </li>
     <li class="parada">
-      <div class="parada__hoja">
+      <div class="parada__hoja" id="paso-6">
         <div class="parada__texto">
           <h3>Y si hay un retiro, ya sabe a quién llamar</h3>
           <p>Un clic y tiene la lista de clientes que recibieron el lote, salida por salida y neta de devoluciones, lista para Excel.</p>
@@ -220,12 +220,12 @@
       <p class="parrafo">Valor del inventario, ritmo de despacho, vencimientos y pedidos pendientes, en un panel y en un informe PDF con folio de auditoría: queda registrado quién lo emitió, cuándo y con qué filtros.</p>
     </div>
     <div>
-      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/es_m_gerencia-780.webp 780w, /img/app/es_m_gerencia-1170.webp 1170w" sizes="calc(100vw - 40px)" width="1170" height="1998"><img src="/img/app/es_gerencia-2012.webp" srcset="/img/app/es_gerencia-1100.webp 1100w, /img/app/es_gerencia-2012.webp 2012w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 780px" width="2012" height="1760" alt="Panel de Gerencia" loading="lazy"></picture></figure>
+      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/es_m_gerencia-780.webp 780w, /img/app/es_m_gerencia-1170.webp 1170w" sizes="calc(100vw - 40px)" width="1170" height="1998"><img src="/img/app/es_gerencia-2012.webp" srcset="/img/app/es_gerencia-1100.webp 1100w, /img/app/es_gerencia-2012.webp 2012w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 780px" width="2012" height="1764" alt="Panel de Gerencia" loading="lazy"></picture></figure>
     </div>
   </div>
   <div class="marco dos pt-gerencia pt-gerencia--inversa">
     <div>
-      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/es_m_portal-900.webp 900w" sizes="calc(100vw - 40px)" width="900" height="1948"><img src="/img/app/es_portal-1800.webp" srcset="/img/app/es_portal-900.webp 900w, /img/app/es_portal-1800.webp 1800w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 780px" width="1800" height="1172" alt="Pedido en el portal con su seguimiento" loading="lazy"></picture></figure>
+      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/es_m_portal-900.webp 900w" sizes="calc(100vw - 40px)" width="900" height="1948"><img src="/img/app/es_portal-1800.webp" srcset="/img/app/es_portal-900.webp 900w, /img/app/es_portal-1800.webp 1800w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 780px" width="1800" height="1100" alt="Pedido en el portal con su seguimiento" loading="lazy"></picture></figure>
     </div>
     <div>
       <h2>Sus clientes piden en su portal, con su logo.</h2>
@@ -256,10 +256,10 @@
   <h2 class="titulo">Véalo funcionando</h2>
   <div class="videos" data-videos>
     <div class="video">
-      <button class="video__poster" type="button"><img alt="" width="1280" height="720" loading="lazy"><span class="video__play">Reproducir</span></button>
+      <button class="video__poster" type="button"><img src="/img/videos/Sr28UrYBFiQ.webp" alt="" width="1280" height="720" loading="lazy"><span class="video__play">Reproducir</span></button>
     </div>
     <ul class="videos__lista">
-      <li><button type="button" data-es="Sr28UrYBFiQ" data-en="ehIYUGEMroQ"><b>Demo completa</b><span>De cero a operando en 4:54.</span></button></li>
+      <li><button type="button" data-es="Sr28UrYBFiQ" data-en="ehIYUGEMroQ"><b>Demo completa</b><span>De cero a operando: 4:54 de reloj, en un video de 4 minutos.</span></button></li>
       <li><button type="button" data-es="3PiGwlWnzxg" data-en="ZZEZ0hmPiMM"><b>Faltan cajas</b><span>Facturaron 120, llegaron 114.</span></button></li>
       <li><button type="button" data-es="-pVuU9QexrM" data-en="LDz7JaEWW40"><b>¿Qué pasillo?</b><span>Stock por ubicación y picking.</span></button></li>
       <li><button type="button" data-es="kpgcN7WiMH0" data-en="KB21Psvt4G0"><b>Retiro de lote</b><span>60 cajas. ¿Quién las tiene?</span></button></li>
@@ -269,6 +269,7 @@
       <li><button type="button" data-es="n-uSypcPdNM" data-en="t2VPoftd7AU"><b>Carga masiva</b><span>164,382 productos en un Excel.</span></button></li>
     </ul>
   </div>
+  <p class="nota videos__nota">Los videos usan datos de demostración. La carga masiva trae 164,382 productos; la toma física cuenta 164,397 líneas, porque suma los 15 productos que ya estaban en esa instancia.</p>
   <p class="videos__canal"><a class="enlace" href="https://www.youtube.com/@raulpivet4462/videos" rel="noopener noreferrer">Ver todos los videos en YouTube</a></p>
 </section>
 
@@ -310,7 +311,7 @@
       <div class="plan__cifra">$800<small> al mes</small></div>
       <h3>Plan Estándar</h3>
       <ul class="lista">
-        <li>Usuarios ilimitados, sin cargo por asiento</li><li>Todos los módulos del depósito, con lotes, FEFO y retiros</li><li>Importaciones y cierres masivos en segundo plano, sin tope de SKU</li><li>Hasta 120 usuarios simultáneos; p95 de hasta 0.5 s en picking, con condiciones (SOW, Anexo C)</li><li>Soporte según el SLA, con atención 24/7 para incidentes críticos</li><li>Respaldos automáticos y actualizaciones</li><li>QuickBooks Online, operado por nosotros</li>
+        <li>Usuarios ilimitados, sin cargo por asiento</li><li>Todos los módulos del depósito, con lotes, FEFO y retiros</li><li>Importaciones y cierres masivos en segundo plano, sin tope de SKU</li><li>Hasta 120 usuarios simultáneos; p95 de hasta 0.5 s en picking, con condiciones (SOW, Anexo C)</li><li>Soporte según el SLA, con atención 24/7 para incidentes críticos</li><li>Respaldos automáticos y actualizaciones</li><li>Integración con QuickBooks Online, operada por nosotros. La suscripción a QuickBooks es de su empresa y se paga a Intuit</li>
       </ul>
     </div>
   </div>
@@ -340,9 +341,9 @@
       <details class="duda"><summary>¿Sirve si no vendo alimentos?</summary><p>Sí. Cada producto se configura por separado: con lote, con lote y vencimiento, o sin ninguno de los dos. Así funciona para ferretería, perfumería o repuestos. Hoy no lleva número de serie unidad por unidad ni compatibilidad por vehículo; si su operación los necesita, lo vemos en la sesión de diagnóstico.</p></details>
       <details class="duda"><summary>¿Puedo comprar por caja o pallet y vender por unidad?</summary><p>Sí. Cada producto lleva su stock en una unidad base y puede tener presentaciones, como la caja o el pallet, cada una con su código de barras y su precio. Se recibe y se despacha en la presentación que corresponda, y el sistema hace la conversión: el stock y el costo quedan siempre en la misma unidad.</p></details>
       <details class="duda"><summary>¿Cuánto tarda la puesta en marcha?</summary><p>Son 2 a 3 semanas. Nosotros cargamos su catálogo desde un Excel o una exportación de su sistema, y su equipo recibe dos capacitaciones de 2 horas.</p></details>
-      <details class="duda"><summary>Ya tengo QuickBooks. ¿Para qué necesito esto?</summary><p>QuickBooks lleva la contabilidad, pero no sabe qué lote está en qué estante ni a quién se lo despachó. PivetTrack lleva el piso y le envía a QuickBooks lo que ya pasó, sin doble carga. La integración con QuickBooks Online está incluida. Si usa Desktop, PivetTrack funciona igual sin integración, y conectarlo se cotiza aparte.</p></details>
+      <details class="duda"><summary>Ya tengo QuickBooks. ¿Para qué necesito esto?</summary><p>QuickBooks lleva la contabilidad, pero no sabe qué lote está en qué estante ni a quién se lo despachó. PivetTrack lleva el piso y le envía a QuickBooks lo que ya pasó, sin doble carga. La integración con QuickBooks Online está incluida; la suscripción a QuickBooks sigue siendo suya y la paga a Intuit, como hoy. Si usa Desktop, PivetTrack funciona igual sin integración, y conectarlo se cotiza aparte.</p></details>
       <details class="duda"><summary>¿Quién toca mi contabilidad?</summary><p>Nadie de nuestro lado. En la implementación conectamos su empresa y elegimos las cuentas con su contador. Después, PivetTrack sólo crea documentos nuevos y nunca modifica ni borra lo que ya está en QuickBooks.</p></details>
-      <details class="duda"><summary>¿Aguanta mi volumen?</summary><p>Lo medimos: con 165,382 SKU, una toma general de 167,382 líneas se cerró en 229 segundos mientras 20 operarios seguían despachando, y ningún pedido falló de 6,176. Son corridas en un entorno de prueba, no una garantía. Su SLA es el del contrato.</p></details>
+      <details class="duda"><summary>¿Aguanta mi volumen?</summary><p>Lo medimos: con 165,382 SKU, una toma general de 167,382 líneas se cerró en 229 segundos mientras 20 operarios seguían despachando, y ningún pedido falló de 6,176. Hay más líneas que productos porque un producto con varios lotes se cuenta lote por lote. Son corridas en un entorno de prueba, no una garantía. Su SLA es el del contrato.</p></details>
       <details class="duda"><summary>Si distribuyo alimentos, ¿cómo ayuda con FSMA 204?</summary><p>PivetTrack registra el lote, el vencimiento y el destino de cada movimiento, y arma la lista de un retiro en un clic. Eso apoya sus procesos de trazabilidad; el cumplimiento de la norma sigue a cargo de su empresa.</p></details>
       <details class="duda"><summary>¿Y si después quiero irme?</summary><p>Durante el contrato puede exportar a Excel cuando quiera: Stock Actual, Kardex, próximos a vencer, trazabilidad de un lote y el comprobante de la Toma. Al terminar, si está al día con los pagos, sus datos siguen disponibles para exportar durante 30 días. Lo que ya está en QuickBooks queda en su QuickBooks.</p></details>
       <details class="duda"><summary>¿Mis datos están seguros?</summary><p>Su empresa tiene su propia instancia y su propia base de datos, que no comparte con nadie. Los administradores entran con doble factor, todo viaja por HTTPS y las claves de las integraciones se guardan cifradas. Hay respaldo diario y un compromiso de disponibilidad del 99.9% por contrato.</p></details>
@@ -359,7 +360,7 @@
       <li><h3>En marcha con su marca</h3><p>En 2 a 3 semanas: su catálogo cargado, con el costo de cada producto, y su equipo capacitado.</p></li>
     </ol>
     <div class="pt-cierre-accion">
-      <a class="boton boton--oscuro" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack">Agendar una sesión de diagnóstico</a>
+      <a class="boton boton--oscuro" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack&amp;lang=es">Agendar una sesión de diagnóstico</a>
       <a href="mailto:raul@raulpivet.com">raul@raulpivet.com</a>
       <a href="tel:+13055406846">+1 (305) 540 6846</a>
     </div>
