@@ -10,7 +10,7 @@ import re
 import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-PAGINAS = ("index.html", "en/index.html", "404.html")
+PAGINAS = ("index.html", "en/index.html", "simulacro-de-retiro/index.html", "en/mock-recall/index.html", "404.html")
 # Sólo este sitio, nunca una dirección completa. Las portadas de videos no: site.js las pide por el id de YouTube, que ya cambia con el video.
 IMAGEN = re.compile(r'(?<=[" ])/img/(?!videos/)[\w./-]+\.(?:webp|png|jpg|svg)(?:\?v=\w+)?(?=[" ])')
 
