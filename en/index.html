@@ -19,11 +19,11 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="PivetTrack: lot and expiration inventory for distributors and wholesalers. FEFO, lot recall, scan-to-pick and QuickBooks Online included. Miami, FL.">
+  <meta name="description" content="PivetTrack: lot and expiration inventory for distributors and wholesalers. FEFO, lot recall, scan-to-pick and QuickBooks Online integration included. Miami, FL.">
   <meta name="author" content="Raul Pivet">
   <meta name="theme-color" content="#3c3cae">
   <meta property="og:title" content="WMS for Distributors and Wholesalers: Lot Tracking and FEFO | PivetTrack">
-  <meta property="og:description" content="PivetTrack: lot and expiration inventory for distributors and wholesalers. FEFO, lot recall, scan-to-pick and QuickBooks Online included. Miami, FL.">
+  <meta property="og:description" content="PivetTrack: lot and expiration inventory for distributors and wholesalers. FEFO, lot recall, scan-to-pick and QuickBooks Online integration included. Miami, FL.">
   <meta property="og:image" content="https://www.pivettrack.com/img/og_en.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -73,7 +73,7 @@
         "url": "https://www.pivettrack.com/en/",
         "image": "https://www.raulpivet.com/img/og_en.jpg",
         "inLanguage": ["es", "en"],
-        "description": "PivetTrack: lot and expiration inventory for distributors and wholesalers. FEFO, lot recall, scan-to-pick and QuickBooks Online included. Miami, FL.",
+        "description": "PivetTrack: lot and expiration inventory for distributors and wholesalers. FEFO, lot recall, scan-to-pick and QuickBooks Online integration included. Miami, FL.",
         "publisher": { "@id": "https://www.raulpivet.com/#organization" },
         "offers": {
           "@type": "Offer",
@@ -95,9 +95,9 @@
   </script>
   <link rel="preload" href="/assets/fuentes/big-shoulders-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fuentes/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261219">
+  <link rel="stylesheet" href="/assets/site.css?v=20261220">
   <script>try{localStorage.setItem('homeLang','en')}catch(e){}</script>
-  <script src="/assets/site.js?v=20261219" data-mundo-js="/assets/mundo.js?v=20261219" defer></script>
+  <script src="/assets/site.js?v=20261220" data-mundo-js="/assets/mundo.js?v=20261220" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Skip to content</a>
@@ -113,7 +113,7 @@
       <a href="#seguridad">Security</a>
       <a href="#precios">Pricing</a>
       <a href="#preguntas">FAQ</a>
-      <a class="menu__accion" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack">Book a diagnostic</a>
+      <a class="menu__accion" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack&amp;lang=en">Book a diagnostic</a>
       <a class="idioma" href="/" hreflang="es" lang="es" onclick="try{localStorage.setItem('homeLang','es')}catch(e){}">Español</a>
     </nav>
   </div>
@@ -141,7 +141,7 @@
       <h1>Know in minutes which customer got every lot.</h1>
       <p class="grande">PivetTrack follows every case from your dock to your customer.</p>
       <div class="portada__acciones">
-            <a class="boton" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack">Book a diagnostic session</a>
+            <a class="boton" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack&amp;lang=en">Book a diagnostic session</a>
             <a class="enlace" href="https://www.raulpivet.com/docs/PivetTrack_Brochure_EN.pdf">Download the brochure (PDF)</a>
           </div>
     </div>
@@ -154,16 +154,16 @@
     </div>
     <ol class="recorrido marco">
     <li class="parada">
-      <div class="parada__hoja">
+      <div class="parada__hoja" id="paso-1">
         <div class="parada__texto">
           <h3>It reaches the dock</h3>
           <p>The office enters the invoice and the floor declares lots, expirations and quantities without seeing what was expected. If 120 cases were invoiced and 114 counted, another administrator verifies the difference and closes it with a credit, a replacement or a write-off.</p>
         </div>
-        <a class="pantalla" href="/img/app/en_recepcion-1664.webp" data-w="1664" data-h="1308"><img src="/img/app/en_m_recepcion-780.webp" srcset="/img/app/en_m_recepcion-780.webp 780w, /img/app/en_m_recepcion-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1566" alt="Receiving discrepancy: 120 invoiced, 114 declared by the floor, 6 short" loading="lazy"><span class="pantalla__ver">View the full screen</span></a>
+        <a class="pantalla" href="/img/app/en_recepcion-1664.webp" data-w="1664" data-h="1468"><img src="/img/app/en_m_recepcion-780.webp" srcset="/img/app/en_m_recepcion-780.webp 780w, /img/app/en_m_recepcion-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1857" alt="Receiving discrepancy: 120 invoiced, 114 declared by the floor, 6 short" loading="lazy"><span class="pantalla__ver">View the full screen</span></a>
       </div>
     </li>
     <li class="parada">
-      <div class="parada__hoja">
+      <div class="parada__hoja" id="paso-2">
         <div class="parada__texto">
           <h3>It goes to its aisle</h3>
           <p>On receiving, everything is put away to its aisle. Stock is tracked by location, every move leaves a record and each aisle can be blind-recounted.</p>
@@ -172,7 +172,7 @@
       </div>
     </li>
     <li class="parada">
-      <div class="parada__hoja">
+      <div class="parada__hoja" id="paso-3">
         <div class="parada__texto">
           <h3>The earliest-expiring lot ships first</h3>
           <p>The picker scans the item or its case (EAN, UPC or ITF) with a phone or a handheld scanner. A customer shipment never takes an expired lot, and skipping the scan requires an administrator’s co-signature.</p>
@@ -181,7 +181,7 @@
       </div>
     </li>
     <li class="parada">
-      <div class="parada__hoja">
+      <div class="parada__hoja" id="paso-4">
         <div class="parada__texto">
           <h3>It lands in your QuickBooks on its own</h3>
           <p>Every shipment becomes an Invoice, every receipt a Bill, every customer return a Credit Memo and every supplier return a Vendor Credit. The account stays yours, managed by your accountant.</p>
@@ -190,16 +190,16 @@
       </div>
     </li>
     <li class="parada">
-      <div class="parada__hoja">
+      <div class="parada__hoja" id="paso-5">
         <div class="parada__texto">
           <h3>If it comes back, it comes back at its cost</h3>
           <p>You hold 200 units at an average cost of $12.00 and a customer returns 100 that shipped at $10.00. Restocking at today’s cost would leave $200 of phantom inventory. PivetTrack restocks at $10.00: 300 units, $3,400, average cost of $11.33.</p>
         </div>
-        <a class="pantalla" href="/img/app/en_kardex-1664.webp" data-w="1664" data-h="1176"><img src="/img/app/en_m_kardex-780.webp" srcset="/img/app/en_m_kardex-780.webp 780w, /img/app/en_m_kardex-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1362" alt="Stock ledger with return DEV-00001 restocked at its cost" loading="lazy"><span class="pantalla__ver">View the full screen</span></a>
+        <a class="pantalla" href="/img/app/en_kardex-1664.webp" data-w="1664" data-h="1192"><img src="/img/app/en_m_kardex-780.webp" srcset="/img/app/en_m_kardex-780.webp 780w, /img/app/en_m_kardex-1170.webp 1170w" sizes="(max-width: 760px) calc(100vw - 72px), 290px" width="1170" height="1362" alt="Stock ledger with return DEV-00001 restocked at its cost" loading="lazy"><span class="pantalla__ver">View the full screen</span></a>
       </div>
     </li>
     <li class="parada">
-      <div class="parada__hoja">
+      <div class="parada__hoja" id="paso-6">
         <div class="parada__texto">
           <h3>And if there’s a recall, you know who to call</h3>
           <p>One click and you have the list of customers who received the lot, shipment by shipment and net of returns, ready for Excel.</p>
@@ -220,12 +220,12 @@
       <p class="parrafo">Inventory value, shipping pace, expirations and pending orders, on a dashboard and in a PDF report with an audit number: it records who issued it, when and with which filters.</p>
     </div>
     <div>
-      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/en_m_gerencia-780.webp 780w, /img/app/en_m_gerencia-1170.webp 1170w" sizes="calc(100vw - 40px)" width="1170" height="1998"><img src="/img/app/en_gerencia-2012.webp" srcset="/img/app/en_gerencia-1100.webp 1100w, /img/app/en_gerencia-2012.webp 2012w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 780px" width="2012" height="1760" alt="Management dashboard" loading="lazy"></picture></figure>
+      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/en_m_gerencia-780.webp 780w, /img/app/en_m_gerencia-1170.webp 1170w" sizes="calc(100vw - 40px)" width="1170" height="1998"><img src="/img/app/en_gerencia-2012.webp" srcset="/img/app/en_gerencia-1100.webp 1100w, /img/app/en_gerencia-2012.webp 2012w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 780px" width="2012" height="1708" alt="Management dashboard" loading="lazy"></picture></figure>
     </div>
   </div>
   <div class="marco dos pt-gerencia pt-gerencia--inversa">
     <div>
-      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/en_m_portal-900.webp 900w" sizes="calc(100vw - 40px)" width="900" height="1948"><img src="/img/app/en_portal-1800.webp" srcset="/img/app/en_portal-900.webp 900w, /img/app/en_portal-1800.webp 1800w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 780px" width="1800" height="1172" alt="Order in the portal with its tracking" loading="lazy"></picture></figure>
+      <figure class="toma"><picture><source media="(max-width: 760px)" srcset="/img/app/en_m_portal-900.webp 900w" sizes="calc(100vw - 40px)" width="900" height="1948"><img src="/img/app/en_portal-1800.webp" srcset="/img/app/en_portal-900.webp 900w, /img/app/en_portal-1800.webp 1800w" sizes="(max-width:760px) calc(100vw - 40px), (max-width:1099px) calc(100vw - 80px), 780px" width="1800" height="1100" alt="Order in the portal with its tracking" loading="lazy"></picture></figure>
     </div>
     <div>
       <h2>Your customers order in your portal, under your logo.</h2>
@@ -256,10 +256,10 @@
   <h2 class="titulo">See it working</h2>
   <div class="videos" data-videos>
     <div class="video">
-      <button class="video__poster" type="button"><img alt="" width="1280" height="720" loading="lazy"><span class="video__play">Play</span></button>
+      <button class="video__poster" type="button"><img src="/img/videos/ehIYUGEMroQ.webp" alt="" width="1280" height="720" loading="lazy"><span class="video__play">Play</span></button>
     </div>
     <ul class="videos__lista">
-      <li><button type="button" data-es="Sr28UrYBFiQ" data-en="ehIYUGEMroQ"><b>Full demo</b><span>From zero to running in 4:51.</span></button></li>
+      <li><button type="button" data-es="Sr28UrYBFiQ" data-en="ehIYUGEMroQ"><b>Full demo</b><span>From zero to running: 4:51 on the clock, in a 4-minute video.</span></button></li>
       <li><button type="button" data-es="3PiGwlWnzxg" data-en="ZZEZ0hmPiMM"><b>Short cases</b><span>Invoiced 120, received 114.</span></button></li>
       <li><button type="button" data-es="-pVuU9QexrM" data-en="LDz7JaEWW40"><b>Which aisle?</b><span>Stock by location and picking.</span></button></li>
       <li><button type="button" data-es="kpgcN7WiMH0" data-en="KB21Psvt4G0"><b>Lot recall</b><span>60 cases. Who has them?</span></button></li>
@@ -269,6 +269,7 @@
       <li><button type="button" data-es="n-uSypcPdNM" data-en="t2VPoftd7AU"><b>Bulk import</b><span>164,382 products in one Excel.</span></button></li>
     </ul>
   </div>
+  <p class="nota videos__nota">The videos use demonstration data. The bulk import brings in 164,382 products; the physical count has 164,397 lines because it adds the 15 products already in that instance.</p>
   <p class="videos__canal"><a class="enlace" href="https://www.youtube.com/@raulpivet4462/videos" rel="noopener noreferrer">See all videos on YouTube</a></p>
 </section>
 
@@ -310,7 +311,7 @@
       <div class="plan__cifra">$800<small> a month</small></div>
       <h3>Standard Plan</h3>
       <ul class="lista">
-        <li>Unlimited users, no per-seat fees</li><li>Every warehouse module, with lots, FEFO and recall</li><li>Bulk imports and closes in the background, no SKU cap</li><li>Up to 120 simultaneous users; p95 of up to 0.5 s in picking, with conditions (SOW, Exhibit C)</li><li>Support per the SLA, with 24/7 response to critical incidents</li><li>Automated backups and updates</li><li>QuickBooks Online, run by us</li>
+        <li>Unlimited users, no per-seat fees</li><li>Every warehouse module, with lots, FEFO and recall</li><li>Bulk imports and closes in the background, no SKU cap</li><li>Up to 120 simultaneous users; p95 of up to 0.5 s in picking, with conditions (SOW, Exhibit C)</li><li>Support per the SLA, with 24/7 response to critical incidents</li><li>Automated backups and updates</li><li>QuickBooks Online integration, run by us. The QuickBooks subscription belongs to your company and is paid to Intuit</li>
       </ul>
     </div>
   </div>
@@ -339,9 +340,9 @@
       <details class="duda"><summary>Does it work if I don’t sell food?</summary><p>Yes. Each product is set up on its own: with a lot, with a lot and expiration, or with neither. That is how it works for hardware, fragrance or auto parts. Today it does not track unit-level serial numbers or vehicle fitment; if your operation needs them, we’ll go over it in the diagnostic session.</p></details>
       <details class="duda"><summary>Can I buy by the case or pallet and sell by the unit?</summary><p>Yes. Each product keeps its stock in a base unit and can have packs, such as a case or a pallet, each with its own barcode and price. You receive and ship in whichever pack applies, and the system does the conversion: stock and cost always stay in the same unit.</p></details>
       <details class="duda"><summary>How long until it’s running?</summary><p>It takes 2 to 3 weeks. We load your catalog from an Excel file or an export from your current system, and your team gets two 2-hour training sessions.</p></details>
-      <details class="duda"><summary>I already have QuickBooks. Why would I need this?</summary><p>QuickBooks keeps your books, but it doesn’t know which lot is on which shelf or who it shipped to. PivetTrack runs the floor and sends QuickBooks what already happened, with no double entry. The QuickBooks Online integration is included. If you use Desktop, PivetTrack works the same without the integration, and connecting it is quoted separately.</p></details>
+      <details class="duda"><summary>I already have QuickBooks. Why would I need this?</summary><p>QuickBooks keeps your books, but it doesn’t know which lot is on which shelf or who it shipped to. PivetTrack runs the floor and sends QuickBooks what already happened, with no double entry. The QuickBooks Online integration is included; the QuickBooks subscription stays yours and you pay Intuit for it, as you do today. If you use Desktop, PivetTrack works the same without the integration, and connecting it is quoted separately.</p></details>
       <details class="duda"><summary>Who touches my books?</summary><p>Nobody on our side. During setup we connect your company and choose the accounts with your accountant. After that, PivetTrack only creates new documents and never changes or deletes what’s already in QuickBooks.</p></details>
-      <details class="duda"><summary>Can it handle my volume?</summary><p>We measured it: with 165,382 SKUs, a 167,382-line full count closed in 229 seconds while 20 operators kept shipping, with 0 failed requests out of 6,176. Those are runs in a test environment, not a guarantee. Your SLA is the one in the contract.</p></details>
+      <details class="duda"><summary>Can it handle my volume?</summary><p>We measured it: with 165,382 SKUs, a 167,382-line full count closed in 229 seconds while 20 operators kept shipping, with 0 failed requests out of 6,176. There are more lines than products because a product with several lots is counted lot by lot. Those are runs in a test environment, not a guarantee. Your SLA is the one in the contract.</p></details>
       <details class="duda"><summary>If I distribute food, how does it help with FSMA 204?</summary><p>PivetTrack records the lot, expiration and destination of every movement, and builds a recall list in one click. That supports your traceability processes; compliance with the rule remains with your company.</p></details>
       <details class="duda"><summary>What if I want to leave later?</summary><p>During the contract you can export to Excel at any time: Current Stock, the ledger (Kardex), items near expiry, lot traceability and the count receipt. When the contract ends, if your account is paid up, your data stays available for export for 30 days. What’s already in QuickBooks stays in your QuickBooks.</p></details>
       <details class="duda"><summary>Is my data safe?</summary><p>Your company gets its own instance and its own database, shared with no one. Administrators sign in with two-factor authentication, everything travels over HTTPS and integration keys are stored encrypted. There are daily backups and a contractual 99.9% uptime commitment.</p></details>
@@ -358,7 +359,7 @@
       <li><h3>Live under your brand</h3><p>In 2 to 3 weeks: your catalog loaded with each product’s starting cost, and your team trained.</p></li>
     </ol>
     <div class="pt-cierre-accion">
-      <a class="boton boton--oscuro" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack">Book a diagnostic session</a>
+      <a class="boton boton--oscuro" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack&amp;lang=en">Book a diagnostic session</a>
       <a href="mailto:raul@raulpivet.com">raul@raulpivet.com</a>
       <a href="tel:+13055406846">+1 (305) 540 6846</a>
     </div>
