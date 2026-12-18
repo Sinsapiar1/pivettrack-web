@@ -13,6 +13,7 @@ Landing de PivetTrack en https://www.pivettrack.com/ (español) y https://www.pi
 - Las fuentes se sirven desde `assets/fuentes/` (Big Shoulders Display e IBM Plex Sans, licencia SIL OFL 1.1); no se pide nada a Google Fonts.
 - `img/app/` son capturas reales de la app con datos de ejemplo, en WebP. `m_` es la versión de celular; el número del nombre es el ancho en píxeles.
 - Las capturas salen de los datos de `docs/comercial/folleto/scripts/capturas/datos_demo.py` (repo de la app), que cuentan la misma historia que el texto: lote GC-26-1014, 120 facturadas y 114 recibidas, todo en su pasillo y la devolución de 200 a $12 y 100 a $10.
+- **Al cambiar una imagen, correr `python .github/versiones.py` antes de publicar.** Pone `?v=` con una huella de su contenido en cada dirección; sin eso, quien ya visitó la página sigue viendo la anterior hasta 4 horas. Al cambiar un folleto, subir a mano el `?v=` de su enlace en las dos páginas.
 - `img/videos/` son las portadas de los videos, con el id de YouTube como nombre. Si cambia un video, hay que traer su portada. El reproductor pide los subtítulos del idioma de la página: aparecen cuando el video los tiene cargados en YouTube.
 - Los enlaces al formulario llevan `&lang=es` o `&lang=en`: `raulpivet.com` es otro dominio y no ve el idioma elegido aquí.
 - El botón de idioma conserva la parte de la página: los `id` tienen que ser iguales en los dos idiomas (`paso-1` a `paso-6` son los pasos del recorrido).
