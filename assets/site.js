@@ -36,12 +36,53 @@
     });
   });
 
+  /* En el teléfono, agendar queda a mano en la barra mientras no haya otro botón igual a la vista. */
+  if ('IntersectionObserver' in window) {
+    var aLaVista = [], barra = document.querySelector('.barra');
+    var botones = new IntersectionObserver(function (avisos) {
+      avisos.forEach(function (a) { var i = aLaVista.indexOf(a.target); if (a.isIntersecting && i < 0) { aLaVista.push(a.target); } else if (!a.isIntersecting && i > -1) { aLaVista.splice(i, 1); } });
+      barra.classList.toggle('barra--accion', !aLaVista.length);
+    }, { rootMargin: '-68px 0px 0px' });
+    lista('main .boton').forEach(function (b) { botones.observe(b); });
+  }
+
+  /* El recorrido en el teléfono: seis hojas al costado, y su número arriba. */
+  var tira = document.querySelector('.recorrido'), numeros = lista('.pasos-nav a'), pasos = lista('.parada', tira), alPasar = [], hoja = 0;
+  function enTira() { return window.innerWidth <= 1099; }
+  function mirarHoja() {
+    var i = Math.min(pasos.length - 1, Math.max(0, Math.round(tira.scrollLeft / (pasos[1].offsetLeft - pasos[0].offsetLeft || 1))));
+    if (tira.scrollLeft > 0 && tira.scrollLeft >= tira.scrollWidth - tira.clientWidth - 2) { i = pasos.length - 1; }
+    if (!enTira()) { i = 0; }
+    hoja = i;
+    numeros.forEach(function (a, j) { if (j === i) { a.setAttribute('aria-current', 'step'); } else { a.removeAttribute('aria-current'); } });
+    alPasar.forEach(function (f) { f(); });
+  }
+  numeros.forEach(function (a, i) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      tira.scrollTo({ left: pasos[i].offsetLeft - pasos[0].offsetLeft, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+  tira.addEventListener('scroll', mirarHoja, { passive: true });
+  window.addEventListener('resize', mirarHoja);
+  mirarHoja();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { document.querySelector('.mundo').classList.toggle('mundo--etapa', !e[e.length - 1].isIntersecting); }, { rootMargin: '-35% 0px 0px 0px' }).observe(document.querySelector('.portada'));
+  }
+
+  /* En el teléfono, las garantías se abren a pedido. */
+  var oficios = document.querySelector('.oficios'), mas = document.createElement('button');
+  mas.type = 'button'; mas.className = 'oficios__mas'; mas.textContent = oficios.getAttribute('data-mas');
+  oficios.classList.add('oficios--corto'); oficios.after(mas);
+  mas.addEventListener('click', function () { oficios.classList.remove('oficios--corto'); mas.remove(); });
+
   /* Al cambiar de idioma se vuelve a la misma parte: los dos idiomas usan los mismos id. */
   var partes = lista('main [id]');
   lista('a.idioma').forEach(function (a) {
     a.addEventListener('click', function () {
       var aqui = '';
-      partes.forEach(function (el) { var c = el.getBoundingClientRect(); if (c.top < window.innerHeight * .5 && c.bottom > 0) { aqui = el.id; } });
+      partes.forEach(function (el) { var c = el.getBoundingClientRect(); if (c.top < window.innerHeight * .5 && c.bottom > 0 && c.left < window.innerWidth * .5 && c.right > 0) { aqui = el.id; } });
+      if (aqui === 'recorrido' && enTira() && hoja) { aqui = 'paso-' + (hoja + 1); }
       a.hash = aqui;
     });
   });
@@ -54,7 +95,10 @@
         if (e.ctrlKey || e.metaKey || e.shiftKey) { return; }
         e.preventDefault();
         var img = lupa.querySelector('img');
-        img.width = a.getAttribute('data-w'); img.height = a.getAttribute('data-h'); img.src = a.href; img.alt = a.querySelector('img').alt;
+        var chica = a.querySelector('img'), angosta = window.innerWidth <= 760;
+        /* En el teléfono se abre la captura de teléfono: la de computadora no se lee a ese ancho. */
+        img.width = angosta ? chica.getAttribute('width') : a.getAttribute('data-w'); img.height = angosta ? chica.getAttribute('height') : a.getAttribute('data-h');
+        img.src = angosta ? chica.srcset.split(',').pop().trim().split(' ')[0] : a.href; img.alt = chica.alt;
         lupa.showModal(); lupa.scrollTop = 0;
       });
     });
@@ -76,20 +120,19 @@
     var PASO = 1500, paso = 1, p = 0, meta = 0, ap = 0, t0 = 0, antes = 0, raton = [0, 0], puntero = [0, 0], rueda = 0, visible = true, apagado = false;
 
     function medir() {
-      W = cuadro.clientWidth; H = cuadro.clientHeight; ancho = window.innerWidth > 1099; m.op.ancho = ancho;
+      W = cuadro.clientWidth; H = cuadro.clientHeight; ancho = window.innerWidth > 1099; m.op.ancho = ancho; m.op.alza = ancho ? 0 : .22;
       m.medir(W, H, Math.min(razon, Math.sqrt(2.4e6 / (W * H))));
       var arriba = window.scrollY, alto = window.innerHeight, grande = window.innerWidth > 1099;
-      /* Para cada paso, la altura de la página en que empieza su escena. */
-      marcas = hojas.map(function (h) {
-        var c = h.getBoundingClientRect(), y = c.top + arriba;
-        return grande ? y + c.height / 2 - alto : y - alto * 1.04;
-      });
+      /* Para cada paso, la altura de la página en que empieza su escena. En el teléfono sólo la primera: después manda la hoja elegida. */
+      marcas = grande ? hojas.map(function (h) { var c = h.getBoundingClientRect(); return c.top + arriba + c.height / 2 - alto; })
+        : [numeros[0].getBoundingClientRect().top + arriba - alto * .8];
       leer();
     }
     function leer() {
       /* El desplazamiento elige la escena; el cambio corre con el reloj y siempre termina, aunque la página se detenga. */
       var y = window.scrollY, q = 0;
       marcas.forEach(function (k) { if (y >= k) { q++; } });
+      if (q && enTira()) { q = hoja + 1; }
       if (q !== meta) { meta = q; paso = Math.max(1, Math.abs(q - p)); pedir(); }
     }
     function pedir() { if (!rueda && visible) { rueda = requestAnimationFrame(cuadroA); } }
@@ -115,7 +158,7 @@
     /* Y si ni así, queda la imagen. */
     function apagar() { apagado = true; visible = false; zona.classList.remove('mundo--vivo'); lienzo.remove(); }
     lienzo.addEventListener('webglcontextlost', apagar);
-    window.addEventListener('scroll', leer, { passive: true });
+    window.addEventListener('scroll', leer, { passive: true }); alPasar.push(leer);
     window.addEventListener('resize', medir);
     if (fino) { zona.addEventListener('pointermove', function (e) { puntero = [e.clientX / W * 2 - 1, e.clientY / H * 2 - 1]; pedir(); }, { passive: true }); }
     new IntersectionObserver(function (e) { visible = !apagado && e[e.length - 1].isIntersecting; antes = 0; pedir(); }).observe(cuadro);

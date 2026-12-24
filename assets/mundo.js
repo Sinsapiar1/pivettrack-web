@@ -280,7 +280,7 @@
       CAM.g = g;
       var ojo = [o[0] + Math.sin(g) * Math.cos(al) * cerca, o[1] + Math.sin(al) * cerca, o[2] + Math.cos(g) * Math.cos(al) * cerca];
       var z = 1 / Math.tan(.15), n1 = Math.max(1, cerca - 45), n2 = cerca + 90;
-      var cx = m(A.c[0], B.c[0]) + (p >= 1 || v ? (lado || 0) * m(a ? 1 : 0, 1) : 0), cy = m(A.c[1], B.c[1]);
+      var cx = m(A.c[0], B.c[0]) + (p >= 1 || v ? (lado || 0) * m(a ? 1 : 0, 1) : 0), cy = m(A.c[1], B.c[1]) + (op.alza || 0) * (corta(p) - corta(p - 5) * .5);
       var Pm = [z / razon, 0, 0, 0, 0, z, 0, 0, -2 * cx / razon, -2 * cy, (n2 + n1) / (n1 - n2), -1, 0, 0, 2 * n2 * n1 / (n1 - n2), 0];
       VP = por(Pm, mira(ojo, o)); if (!op.fijo) { mover(p, ap); }
       gl.bindVertexArray(vao);
