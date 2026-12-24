@@ -95,15 +95,16 @@
   </script>
   <link rel="preload" href="/assets/fuentes/big-shoulders-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fuentes/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261220">
+  <link rel="stylesheet" href="/assets/site.css?v=20261224">
   <script>try{localStorage.setItem('homeLang','en')}catch(e){}</script>
-  <script src="/assets/site.js?v=20261221" data-mundo-js="/assets/mundo.js?v=20261220" defer></script>
+  <script src="/assets/site.js?v=20261224" data-mundo-js="/assets/mundo.js?v=20261224" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Skip to content</a>
 <header class="barra">
   <div class="marco barra__fila">
     <a class="marca" href="/en/"><img src="/img/logo_mark_dark.png?v=0efea999" width="26" height="30" alt="">PivetTrack</a>
+    <a class="barra__accion" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack&amp;lang=en">Book</a>
     <button class="abrir-menu" type="button" aria-controls="menu" aria-expanded="false">Menu</button>
     <nav class="menu" id="menu" aria-label="Main">
       <a href="#recorrido">Journey</a>
@@ -142,7 +143,8 @@
       <p class="grande">PivetTrack follows every case from your dock to your customer.</p>
       <div class="portada__acciones">
             <a class="boton" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack&amp;lang=en">Book a diagnostic session</a>
-            <a class="enlace" href="https://www.raulpivet.com/docs/PivetTrack_Brochure_EN.pdf?v=20261218">Download the brochure (PDF)</a>
+            <a class="enlace" href="#precios">See pricing</a>
+            <a class="enlace" href="https://www.raulpivet.com/docs/PivetTrack_Brochure_EN.pdf?v=20261218">Brochure (PDF)</a>
           </div>
     </div>
     <p class="marco portada__ejemplo">Example: lot GC-26-1014. Of 60 cases, 52 are with four customers and 8 in the warehouse.</p>
@@ -152,6 +154,15 @@
       <h2 class="titulo">The journey of a lot</h2>
       <p class="grande recorrido__intro">As an example, this is the journey of one lot of yogurt, with real screens from the system. We chose food because it’s one of the most demanding industries; in hardware, fragrance or auto parts it follows the same path.</p>
     </div>
+    <div class="etapa">
+    <nav class="marco pasos-nav" aria-label="Steps of the journey">
+      <a href="#paso-1" aria-label="1. It reaches the dock">1</a>
+      <a href="#paso-2" aria-label="2. It goes to its aisle">2</a>
+      <a href="#paso-3" aria-label="3. The earliest-expiring lot ships first">3</a>
+      <a href="#paso-4" aria-label="4. It lands in your QuickBooks on its own">4</a>
+      <a href="#paso-5" aria-label="5. If it comes back, it comes back at its cost">5</a>
+      <a href="#paso-6" aria-label="6. And if there’s a recall, you know who to call">6</a>
+    </nav>
     <ol class="recorrido marco">
     <li class="parada">
       <div class="parada__hoja" id="paso-1">
@@ -210,6 +221,7 @@
       </div>
     </li>
     </ol>
+    </div>
   </section>
   </div>
 </div>
@@ -284,7 +296,7 @@
       <p class="nota pt-mt">The code goes through our own security reviews following OWASP guidance; the latest was in November 2026. For your IT team, the security architecture is described in a technical document we send once the NDA is signed.</p>
     </div>
     </div>
-    <ul class="oficios">
+    <ul class="oficios" data-mas="See all eight safeguards">
       <li><h3>Records that can’t be rewritten</h3><p>No one, in any role, can edit or delete a stock ledger entry.</p></li>
       <li><h3>Two-factor authentication</h3><p>Required for administrators, with backup codes. In the B2B Portal, you decide customer by customer whether their buyers must use it.</p></li>
       <li><h3>Protected sign-in</h3><p>Accounts lock after 5 failed attempts, passwords are at least 12 characters and idle sessions expire on their own.</p></li>
@@ -316,6 +328,7 @@
       </ul>
     </div>
   </div>
+  <p class="pt-precio-accion"><a class="boton" href="https://www.raulpivet.com/contacto.html?motivo=demo_pivettrack&amp;lang=en">Book a diagnostic session</a></p>
   <details class="duda pt-sla">
     <summary>Support response times (SLA)</summary>
     <table class="tabla">
@@ -355,7 +368,7 @@
   <div class="marco">
     <h2>Three steps to a warehouse that answers for every lot.</h2>
     <ol class="pasos">
-      <li><h3>Diagnostic session</h3><p>45 minutes on your real operation, under an NDA. We show you, in numbers, where you lose money today.</p></li>
+      <li><h3>Diagnostic session</h3><p>45 minutes on your real operation, under an NDA. Together we look at where boxes, lots and time slip away.</p></li>
       <li><h3>Formal proposal</h3><p>Statement of Work (SOW) and Service Level Agreement (SLA), in writing before we start.</p></li>
       <li><h3>Live under your brand</h3><p>In 2 to 3 weeks: your catalog loaded with each product’s starting cost, and your team trained.</p></li>
     </ol>

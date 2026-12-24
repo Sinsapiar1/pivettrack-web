@@ -18,6 +18,9 @@ Landing de PivetTrack en https://www.pivettrack.com/ (español) y https://www.pi
 - `img/videos/` son las portadas de los videos, con el id de YouTube como nombre. Si cambia un video, hay que traer su portada. El reproductor pide los subtítulos del idioma de la página: aparecen cuando el video los tiene cargados en YouTube.
 - Los enlaces al formulario llevan `&lang=es` o `&lang=en`: `raulpivet.com` es otro dominio y no ve el idioma elegido aquí.
 - El botón de idioma conserva la parte de la página: los `id` tienen que ser iguales en los dos idiomas (`paso-1` a `paso-6` son los pasos del recorrido).
+- Hasta 1099 px el recorrido cabe en una pantalla (`.etapa`): la bodega arriba y las seis hojas en una tira que se pasa con el dedo o con su número; la hoja elegida manda la escena. En computadora, la escena la elige el desplazamiento.
+- `--foco`, en `site.css`, es la parte de cada captura que asoma en su hoja: si cambia la captura, se revisa.
+- «Agendar» aparece en la barra del teléfono sólo cuando no hay otro botón igual a la vista.
 - `assets/mundo.js` es la bodega en 3D: WebGL2 escrito a mano, sin librerías. Un solo lote de 60 cajas pasa del muelle a cuatro clientes, con las mismas cantidades que la captura del lote GC-26-1014.
 - El desplazamiento sólo elige la escena; el cambio dura 1.5 s y siempre termina, así ninguna caja queda en el aire.
 - El 3D se pide después de que la página terminó de cargar. Con movimiento reducido, ahorro de datos o sin WebGL2 no se pide y queda la imagen. Si el equipo no llega a un ritmo fluido, baja la resolución y, si no alcanza, se apaga.
